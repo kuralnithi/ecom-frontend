@@ -7,15 +7,19 @@ import { store } from "./Features/Store.jsx";
 import Hoc from "./components/userlogin/Hoc.jsx";
 import './styles/index.css';
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById("root")).render(
- 
+
  <Provider store={store}>
  <BrowserRouter>
+       <QueryClientProvider client={queryClient}>
    <GoogleOAuthProvider clientId="134806645826-14d8k7eltt71qtbrkqa44gb5h6878e3a.apps.googleusercontent.com">  
     <App />
-    <Hoc/>
+    <Hoc />
     </GoogleOAuthProvider>
+       </QueryClientProvider>
  
   </BrowserRouter>
   </Provider>

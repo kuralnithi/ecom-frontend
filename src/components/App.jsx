@@ -11,31 +11,32 @@ import { Route, Routes, useNavigate } from "react-router-dom";
 import { userValid } from "../Features/UserSlice";
 import Pagenotfound from "./error pages/Pagenotfound";
 import Loading from "./loaddingpage/Loading";
-
+import '../App.css';
 export default function App() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const ProductPage = lazy(() => import("./ProductPage"));
-  const ProductView = lazy(() => import("./ProductView"));
-  const Cart = lazy(() => import("./Cart"));
-  const Admin = lazy(() => import("./Admin"));
-  const Login = lazy(() => import("./userlogin/Login"));
+  const ProductPage = lazy(() => import("../Pages/ProductPage"));
+  const ProductManagemenetPage = lazy(() => import("../Pages/ProductManagementPage"));
+  const ProductView = lazy(() => import("../Pages/ProductView"));
+  const Cart = lazy(() => import("../Pages/Cart"));
+  const AddupdateProduct = lazy(() => import("../Pages/AddupdateProductPage"));
+  const Login = lazy(() => import("../Pages/Login"));
   const ResetPasswordpage = lazy(() => import("./userlogin/ResetPasswordpage"));
 
 
   const routes = (
     <Routes>
       <Route path="/productpage" Component={ ProductPage} />
+      <Route path="/productmanagementpage" Component={ ProductManagemenetPage} />
       <Route path="/productview" Component={ProductView} />
       <Route path="/cart" Component={Cart} />
-      <Route path="/admin" Component={Admin} />
+      <Route path="/addupdateproduct" Component={AddupdateProduct} />
       <Route path="/" Component={Login} />
       <Route path="/Preset" Component={ResetPasswordpage} />
       <Route path="*" element={<Pagenotfound/>} />
       <Route path="/loading" element={<Loading/>} />
-
     </Routes>
   );
 

@@ -6,7 +6,7 @@ export default function Hoc(Component) {
  
     return function( ){
 
-        const userAuth = localStorage.getItem("ecom-token");
+        const userAuth = localStorage.getItem("ecom-token") || localStorage.getItem("ecom-oauth") ;
         console.log("useState valid? in AdminPage : ",userAuth);
 
       return userAuth ? <Component/> : <div><Notauth/></div>
