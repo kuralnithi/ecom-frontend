@@ -1,7 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { addOrUpdateCartAPI, getUserCartAPI, removeCartItemAPI } from "../../api/cart/cartAPI";
+import { addOrUpdateCartAPI, getUserCartAPI, removeCartItemAPI } from "../../api/cart/cartapi";
 import { handleExternalSuccess } from "../responceHandlers/useSuccessHandler";
 import { handleExternalError, handleInternalError } from "../responceHandlers/useErrorHandler";
+
 
 export const useCartMutations = () => {
   // Fetch cart (query)
